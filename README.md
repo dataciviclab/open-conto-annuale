@@ -45,10 +45,11 @@ modalità-flessibile · occupazione
 
 ## Tre modi per accedere ai dati
 
-### 1. Via MCP (toolkit)
+### 1. Via MCP del Lab (`dataciviclab`)
 
-I dataset sono accessibili via SQL dal server MCP toolkit del Lab (una query
-per ogni slug: `personale`, `assenze`, `occupazione`, ...).
+I dataset sono accessibili via SQL dal server MCP `dataciviclab`
+([dcl-mcp](https://github.com/dataciviclab/dcl-mcp)): una query per ogni slug
+(`personale`, `assenze`, `occupazione`, ...), tabella `_data`.
 
 ### 2. Via DuckDB diretto
 
