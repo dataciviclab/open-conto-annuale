@@ -11,7 +11,8 @@ with raw_data as (
         normalize_italian_number("part_time_sup50%_uomini") as pts_u,
         normalize_italian_number("part_time_sup50%_donne") as pts_d
     from raw_input
-)
+),
+final as (
 select
     {year} as anno,
     rd.cod_ente as istituzione, rd.cod_contratto as contratto,
@@ -21,4 +22,11 @@ select
     c.codi_comparto, c.desc_comparto
 from raw_data rd
 left join read_parquet('{support.enti.mart}') e on rd.cod_ente = e.istituzione
-left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto;
+left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria, qualifica
+        order by tp_u, tp_d, pti_u, pti_d, pts_u, pts_d
+    ) as occorrenza
+from final;

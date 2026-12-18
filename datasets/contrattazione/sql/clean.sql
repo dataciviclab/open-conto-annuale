@@ -9,7 +9,8 @@ with raw_data as (
         normalize_string(voce_spesa_fua) as cod_voce_spesa_fua,
         normalize_italian_number(importo) as importo
     from raw_input
-)
+),
+final as (
 select {year} as anno,
     rd.cod_ente as istituzione, rd.cod_contratto as contratto,
     rd.cod_macrocategoria as macrocategoria,
@@ -20,4 +21,11 @@ select {year} as anno,
     c.codi_comparto, c.desc_comparto
 from raw_data rd
 left join read_parquet('{support.enti.mart}') e on rd.cod_ente = e.istituzione
-left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto;
+left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, macrocategoria, tipo_voce_spesa, natura, fondo, voce_spesa_fua
+        order by importo
+    ) as occorrenza
+from final;

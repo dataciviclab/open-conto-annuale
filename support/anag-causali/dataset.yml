@@ -34,6 +34,11 @@ clean:
     - descrizione_causale
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codice_tipo_causale
+      - codice_causale
+    primary_key: [anno, codice_tipo_causale, codice_causale]
 
 mart:
   tables:
@@ -43,7 +48,12 @@ mart:
   validate:
     table_rules:
       ca_anag_causali_seed:
-        required_columns: [anno, codice_tipo_causale, codice_causale, descrizione_causale]
+        required_columns: [anno, codice_tipo_causale, tipo_causale, codice_causale, descrizione_causale]
+        primary_key: [anno, codice_tipo_causale, codice_causale]
+        not_null:
+          - anno
+          - codice_tipo_causale
+          - codice_causale
         min_rows: 5
 
 validation:

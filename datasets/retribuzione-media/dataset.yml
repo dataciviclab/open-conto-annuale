@@ -47,24 +47,28 @@ clean:
     encoding: utf-8
     all_varchar: true
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - categoria
-  - stipendio
-  - ria
-  - tredicesima
-  - straordinario
-  - indennita_fisse
-  - altre_accessorie
-  - codi_comparto
-  - desc_comparto
-  validate:
-    min_rows: 100
-    not_null:
     - anno
     - istituzione
     - contratto
+    - categoria
+    - stipendio
+    - ria
+    - tredicesima
+    - straordinario
+    - indennita_fisse
+    - altre_accessorie
+    - codi_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_comparto
+    - desc_comparto
+  validate:
+    min_rows: 100
+    not_null:
+      - anno
+      - istituzione
+      - contratto
+    primary_key: [anno, istituzione, contratto, categoria]
 mart:
   tables:
   - name: retribuzione_media_comparti
@@ -96,48 +100,25 @@ mart:
   validate:
     table_rules:
       retribuzione_media_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - categoria
-        - avg_stipendio
-        - avg_ria
-        - avg_tredicesima
-        - avg_straordinario
-        - avg_indennita
-        - avg_accessorie
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
-        - categoria
+        required_columns: [anno, codi_comparto, desc_comparto, categoria, avg_stipendio, avg_ria, avg_tredicesima, avg_straordinario, avg_indennita, avg_accessorie, enti]
+        primary_key: [anno, codi_comparto, categoria]
+        not_null:
+          - anno
+          - codi_comparto
+          - categoria
         min_rows: 5
       mart_sintesi:
-        required_columns:
-        - avg_stipendio
-        - avg_tredicesima
-        - avg_straordinario
-        - avg_indennita
-        - avg_accessorie
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, avg_stipendio, avg_tredicesima, avg_straordinario, avg_indennita, avg_accessorie, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - avg_stipendio_first
-        - avg_stipendio_last
-        - delta_avg_stipendio
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, avg_stipendio_first, avg_stipendio_last, delta_avg_stipendio, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true

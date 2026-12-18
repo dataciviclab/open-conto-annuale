@@ -9,7 +9,8 @@ with raw_data as (
         normalize_string(tipo_passaggio) as cod_tipo_passaggio,
         normalize_italian_number(numero_passaggi) as numero_passaggi
     from raw_input
-)
+),
+final as (
 select
     {year} as anno,
     rd.cod_ente as istituzione,
@@ -26,4 +27,11 @@ select
 from raw_data rd
 left join read_parquet('{support.enti.mart}') e on rd.cod_ente = e.istituzione
 left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto
-;
+
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria_partenza, qualifica_partenza, categoria_arrivo, qualifica_arrivo, tipo_passaggio
+        order by numero_passaggi
+    ) as occorrenza
+from final;

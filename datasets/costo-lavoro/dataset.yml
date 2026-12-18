@@ -35,14 +35,26 @@ clean:
     - contratto
     - voce_spesa
     - totale_spesa
+    - codi_tipo_istituzione
+    - desc_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_fiscale
     - codi_comparto
     - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
+    - desc_contratto
+    - codi_tipo_voce_spesa
+    - desc_voce_spesa
+    - flag_segno
   validate:
     min_rows: 1000
     not_null:
       - anno
       - istituzione
       - voce_spesa
+    primary_key: [anno, istituzione, contratto, voce_spesa]
 
 mart:
   tables:
@@ -63,14 +75,23 @@ mart:
       costo_lavoro_comparti:
         required_columns: [anno, codi_comparto, desc_comparto, codi_tipo_istituzione, voce_spesa, desc_voce_spesa, codi_tipo_voce_spesa, enti, tot_spesa]
         primary_key: [anno, codi_comparto, codi_tipo_istituzione, voce_spesa, codi_tipo_voce_spesa]
+        not_null:
+          - anno
+          - codi_comparto
+          - voce_spesa
         min_rows: 10
       mart_sintesi:
         required_columns: [anno, codi_comparto, desc_comparto, tot_spesa, tot_spesa_milioni, enti]
         primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
         required_columns: [codi_comparto, desc_comparto, first_year, last_year, spesa_first, spesa_last, delta_spesa, variazione_pct, cagr_pct]
         primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 
 validation:

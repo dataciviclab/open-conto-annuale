@@ -27,10 +27,18 @@ clean:
     - anno
     - codi_contratto
     - codi_tipo_voce_spesa
+    - tipo_voce_spesa
     - codi_voce_spesa
     - desc_voce_spesa
+    - flag_segno
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_contratto
+      - codi_tipo_voce_spesa
+      - codi_voce_spesa
+    primary_key: [anno, codi_contratto, codi_tipo_voce_spesa, codi_voce_spesa]
 mart:
   tables:
     - name: "ca_anag_voci_fua_seed"
@@ -39,7 +47,13 @@ mart:
   validate:
     table_rules:
       ca_anag_voci_fua_seed:
-        required_columns: [anno, codi_contratto, codi_tipo_voce_spesa, codi_voce_spesa]
+        required_columns: [anno, codi_contratto, codi_tipo_voce_spesa, tipo_voce_spesa, codi_voce_spesa, desc_voce_spesa, flag_segno]
+        primary_key: [anno, codi_contratto, codi_tipo_voce_spesa, codi_voce_spesa]
+        not_null:
+          - anno
+          - codi_contratto
+          - codi_tipo_voce_spesa
+          - codi_voce_spesa
         min_rows: 5
 validation:
   fail_on_error: true

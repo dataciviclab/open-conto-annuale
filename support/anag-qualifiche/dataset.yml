@@ -37,6 +37,11 @@ clean:
     - desc_qualifica
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_contratto
+      - codi_categoria
+    primary_key: [anno, codi_contratto, codi_categoria, codi_qualifica]
 
 mart:
   tables:
@@ -46,7 +51,12 @@ mart:
   validate:
     table_rules:
       ca_anag_qualifiche_seed:
-        required_columns: [anno, codi_contratto, codi_macrocategoria, codi_categoria, codi_qualifica]
+        required_columns: [anno, codi_contratto, codi_macrocategoria, desc_macrocategoria, codi_categoria, desc_categoria, codi_qualifica, desc_qualifica]
+        primary_key: [anno, codi_contratto, codi_categoria, codi_qualifica]
+        not_null:
+          - anno
+          - codi_contratto
+          - codi_categoria
         min_rows: 5
 
 validation:

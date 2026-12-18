@@ -8,7 +8,8 @@ with raw_data as (
         normalize_italian_number(assenze_uomini) as assenze_uomini,
         normalize_italian_number(assenze_donne) as assenze_donne
     from raw_input
-)
+),
+final as (
 select
     {year} as anno,
     rd.cod_ente as istituzione,
@@ -42,4 +43,11 @@ left join read_parquet('{support.qualifiche.mart}') q
     on rd.cod_contratto = q.codi_contratto
     and rd.cod_categoria = q.codi_categoria
     and rd.cod_qualifica = q.codi_qualifica
-left join read_parquet('{support.causali.mart}') ca on rd.cod_causale = ca.codice_causale;
+left join read_parquet('{support.causali.mart}') ca on rd.cod_causale = ca.codice_causale
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria, qualifica, causale_assenza
+        order by assenze_uomini, assenze_donne
+    ) as occorrenza
+from final;

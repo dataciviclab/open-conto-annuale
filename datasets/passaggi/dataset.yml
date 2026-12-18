@@ -46,23 +46,33 @@ clean:
     delim: ;
     encoding: utf-8
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - numero_passaggi
-  - categoria_partenza
-  - qualifica_partenza
-  - categoria_arrivo
-  - qualifica_arrivo
-  - tipo_passaggio
-  - codi_comparto
-  - desc_comparto
+    - anno
+    - istituzione
+    - contratto
+    - numero_passaggi
+    - categoria_partenza
+    - qualifica_partenza
+    - categoria_arrivo
+    - qualifica_arrivo
+    - tipo_passaggio
+    - codi_tipo_istituzione
+    - desc_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_fiscale
+    - codi_comparto
+    - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
+    - desc_contratto
+    - occorrenza
   validate:
     min_rows: 100
     not_null:
-    - anno
-    - istituzione
-    - numero_passaggi
+      - anno
+      - istituzione
+      - numero_passaggi
+    primary_key: [anno, istituzione, contratto, categoria_partenza, qualifica_partenza, categoria_arrivo, qualifica_arrivo, tipo_passaggio, occorrenza]
 mart:
   tables:
   - name: passaggi_comparti
@@ -94,37 +104,24 @@ mart:
   validate:
     table_rules:
       passaggi_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - tot_numero_passaggi
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_numero_passaggi, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_sintesi:
-        required_columns:
-        - tot_passaggi
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_passaggi, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - tot_passaggi_first
-        - tot_passaggi_last
-        - delta_tot_passaggi
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, tot_passaggi_first, tot_passaggi_last, delta_tot_passaggi, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true

@@ -38,8 +38,22 @@ clean:
     - fascia
     - uomini
     - donne
+    - tipo_rilevazione
+    - codi_tipo_istituzione
+    - desc_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_fiscale
     - codi_comparto
     - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
+    - desc_contratto
+    - codi_macrocategoria
+    - desc_macrocategoria
+    - desc_categoria
+    - desc_qualifica
+    - occorrenza
   validate:
     min_rows: 1000
     not_null:
@@ -47,6 +61,7 @@ clean:
       - istituzione
       - contratto
       - qualifica
+    primary_key: [anno, istituzione, contratto, categoria, qualifica, fascia, tipo_rilevazione, occorrenza]
 
 mart:
   tables:
@@ -69,21 +84,34 @@ mart:
     - "mart_trend"
   validate:
     table_rules:
-      personale_eta_italia:
-        required_columns: [anno, fascia, tot_uomini, tot_donne, tot_fascia, pct_donne, enti]
-        primary_key: [anno, fascia]
-        min_rows: 10
       personale_eta_comparti:
         required_columns: [anno, codi_comparto, desc_comparto, tipo_rilevazione, fascia, tot_uomini, tot_donne, enti]
         primary_key: [anno, codi_comparto, tipo_rilevazione, fascia]
+        not_null:
+          - anno
+          - codi_comparto
+          - tipo_rilevazione
+          - fascia
+        min_rows: 10
+      personale_eta_italia:
+        required_columns: [anno, fascia, tot_uomini, tot_donne, tot_fascia, pct_donne, enti]
+        primary_key: [anno, fascia]
+        not_null:
+          - anno
+          - fascia
         min_rows: 10
       mart_sintesi:
         required_columns: [anno, codi_comparto, desc_comparto, tot_uomini, tot_donne, tot_dipendenti, pct_donne, enti]
         primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
         required_columns: [codi_comparto, desc_comparto, first_year, last_year, dipendenti_first, dipendenti_last, delta_dipendenti, variazione_pct, cagr_pct]
         primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 
 validation:

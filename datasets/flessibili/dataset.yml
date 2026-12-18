@@ -47,27 +47,31 @@ clean:
     encoding: utf-8
     all_varchar: true
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - macrocategoria
-  - categoria
-  - td_u
-  - td_d
-  - fl_u
-  - fl_d
-  - int_u
-  - int_d
-  - lsu_u
-  - lsu_d
-  - codi_comparto
-  - desc_comparto
-  validate:
-    min_rows: 100
-    not_null:
     - anno
     - istituzione
     - contratto
+    - macrocategoria
+    - categoria
+    - td_u
+    - td_d
+    - fl_u
+    - fl_d
+    - int_u
+    - int_d
+    - lsu_u
+    - lsu_d
+    - codi_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_comparto
+    - desc_comparto
+  validate:
+    min_rows: 100
+    not_null:
+      - anno
+      - istituzione
+      - contratto
+    primary_key: [anno, istituzione, contratto, macrocategoria, categoria, td_u, td_d, fl_u, fl_d, int_u, int_d, lsu_u, lsu_d]
 mart:
   tables:
   - name: flessibili_comparti
@@ -99,49 +103,24 @@ mart:
   validate:
     table_rules:
       flessibili_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - tot_td_u
-        - tot_td_d
-        - tot_fl_u
-        - tot_fl_d
-        - tot_int_u
-        - tot_int_d
-        - tot_lsu_u
-        - tot_lsu_d
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_td_u, tot_td_d, tot_fl_u, tot_fl_d, tot_int_u, tot_int_d, tot_lsu_u, tot_lsu_d, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_sintesi:
-        required_columns:
-        - tot_td
-        - tot_fl
-        - tot_int
-        - tot_lsu
-        - tot_flessibili
-        - pct_donne
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_td, tot_fl, tot_int, tot_lsu, tot_flessibili, pct_donne, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - tot_flessibili_first
-        - tot_flessibili_last
-        - delta_tot_flessibili
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, tot_flessibili_first, tot_flessibili_last, delta_tot_flessibili, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true

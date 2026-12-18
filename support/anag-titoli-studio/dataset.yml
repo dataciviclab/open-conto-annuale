@@ -29,6 +29,10 @@ clean:
     - desc_titolo
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_titolo
+    primary_key: [anno, codi_titolo]
 mart:
   tables:
     - name: "ca_anag_titoli_studio_seed"
@@ -38,6 +42,10 @@ mart:
     table_rules:
       ca_anag_titoli_studio_seed:
         required_columns: [anno, codi_titolo, desc_titolo]
+        primary_key: [anno, codi_titolo]
+        not_null:
+          - anno
+          - codi_titolo
         min_rows: 5
 validation:
   fail_on_error: true

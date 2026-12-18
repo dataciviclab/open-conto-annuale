@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-conto-annuale",
   "source_repo": "dataciviclab/open-conto-annuale",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-18",
   "gcs": {
     "clean": "year",
     "prefix": "conto-annuale/"
@@ -152,6 +152,11 @@
           "name": "desc_qualifica",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -324,6 +329,11 @@
           "name": "descrizione_causale",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1031,6 +1041,11 @@
           "name": "desc_comparto",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1199,6 +1214,11 @@
           "name": "flag_segno",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1232,6 +1252,134 @@
         "start": 2011,
         "end": 2024
       },
+      "columns": [
+        {
+          "name": "anno",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "codi_comparto",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "desc_comparto",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "tot_dipendenti",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pct_donne",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "enti_personale",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "tot_spesa_milioni",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "spesa_per_dipendente_k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pct_part_time",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_part_time",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_assenze",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "assenze_per_dipendente",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pct_assenze_donne",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "avg_stipendio",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "avg_tredicesima",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "avg_straordinario",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "avg_indennita",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "avg_accessorie",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_comandati",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "contrattazione_importo",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_flessibili",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_passaggi",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tot_modalita",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "dist_uomini",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "dist_donne",
+          "type": "DOUBLE",
+          "role": "metric"
+        }
+      ],
       "mart_refs": [
         "contorno_comparti__mart_contorno_comparti",
         "contorno_comparti__mart_contorno_italia"
@@ -1346,6 +1494,11 @@
           "name": "desc_comparto",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1871,6 +2024,11 @@
           "name": "desc_comparto",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1999,6 +2157,11 @@
           "name": "desc_comparto",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -2141,6 +2304,11 @@
           "name": "desc_contratto",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -2304,6 +2472,11 @@
           "name": "desc_qualifica",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -2665,63 +2838,109 @@
       "dataset": "ca_anag_causali_seed",
       "table": "ca_anag_causali_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codice_tipo_causale",
+        "codice_causale"
+      ]
     },
     {
       "slug": "ca_anag_comparti_seed__ca_anag_comparti_seed",
       "dataset": "ca_anag_comparti_seed",
       "table": "ca_anag_comparti_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_contratto"
+      ]
     },
     {
       "slug": "ca_anag_enti_seed__ca_anag_enti_seed",
       "dataset": "ca_anag_enti_seed",
       "table": "ca_anag_enti_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_istituzione"
+      ]
     },
     {
       "slug": "ca_anag_fondi_seed__ca_anag_fondi_seed",
       "dataset": "ca_anag_fondi_seed",
       "table": "ca_anag_fondi_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_macrocategoria",
+        "codi_fondo",
+        "codi_natura",
+        "codi_tipo_voce_spesa"
+      ]
     },
     {
       "slug": "ca_anag_qualifiche_seed__ca_anag_qualifiche_seed",
       "dataset": "ca_anag_qualifiche_seed",
       "table": "ca_anag_qualifiche_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_categoria",
+        "codi_qualifica"
+      ]
     },
     {
       "slug": "ca_anag_territorio_seed__ca_anag_territorio_seed",
       "dataset": "ca_anag_territorio_seed",
       "table": "ca_anag_territorio_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_catastale"
+      ]
     },
     {
       "slug": "ca_anag_titoli_studio_seed__ca_anag_titoli_studio_seed",
       "dataset": "ca_anag_titoli_studio_seed",
       "table": "ca_anag_titoli_studio_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_titolo"
+      ]
     },
     {
       "slug": "ca_anag_voci_fua_seed__ca_anag_voci_fua_seed",
       "dataset": "ca_anag_voci_fua_seed",
       "table": "ca_anag_voci_fua_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_tipo_voce_spesa",
+        "codi_voce_spesa"
+      ]
     },
     {
       "slug": "ca_anag_voci_spesa_seed__ca_anag_voci_spesa_seed",
       "dataset": "ca_anag_voci_spesa_seed",
       "table": "ca_anag_voci_spesa_seed",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "codi_tipo_voce_spesa",
+        "codi_voce_spesa"
+      ]
     },
     {
       "slug": "comandati__comandati_comparti",
