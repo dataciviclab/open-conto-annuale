@@ -165,7 +165,7 @@
         "anzianita__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:25:17.845679+00:00",
+        "at": "2026-12-19T12:16:29.712019+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -342,7 +342,7 @@
         "assenze__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:50.079440+00:00",
+        "at": "2026-12-19T12:14:36.722312+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -399,7 +399,7 @@
         "ca_anag_causali_seed__ca_anag_causali_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:27.179782+00:00",
+        "at": "2026-12-19T12:14:08.805039+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -466,7 +466,7 @@
         "ca_anag_comparti_seed__ca_anag_comparti_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:24.959544+00:00",
+        "at": "2026-12-19T12:14:05.946389+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -534,7 +534,7 @@
         "ca_anag_enti_seed__ca_anag_enti_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:24.007950+00:00",
+        "at": "2026-12-19T12:14:04.763826+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -611,7 +611,7 @@
         "ca_anag_fondi_seed__ca_anag_fondi_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:30.225673+00:00",
+        "at": "2026-12-19T12:14:12.670098+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -683,7 +683,7 @@
         "ca_anag_qualifiche_seed__ca_anag_qualifiche_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:25.660374+00:00",
+        "at": "2026-12-19T12:14:06.894068+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -706,7 +706,7 @@
         "end": 2024
       },
       "partitions": {
-        "2024": 7901
+        "2024": 7892
       },
       "columns": [
         {
@@ -757,7 +757,7 @@
         "ca_anag_territorio_seed__ca_anag_territorio_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:27.863635+00:00",
+        "at": "2026-12-19T12:14:09.680678+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -804,7 +804,7 @@
         "ca_anag_titoli_studio_seed__ca_anag_titoli_studio_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:28.748199+00:00",
+        "at": "2026-12-19T12:14:10.802263+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -871,7 +871,7 @@
         "ca_anag_voci_fua_seed__ca_anag_voci_fua_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:29.451876+00:00",
+        "at": "2026-12-19T12:14:11.671927+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -933,7 +933,7 @@
         "ca_anag_voci_spesa_seed__ca_anag_voci_spesa_seed"
       ],
       "last_run": {
-        "at": "2026-11-25T09:23:26.481707+00:00",
+        "at": "2026-12-19T12:14:07.925705+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1054,8 +1054,8 @@
         "comandati__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:25:43.258612+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:17:03.086809+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -1228,7 +1228,7 @@
         "composizione_retribuzione__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:24:27.118286+00:00",
+        "at": "2026-12-19T12:15:24.848747+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1385,7 +1385,7 @@
         "contorno_comparti__mart_contorno_italia"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:57.362301+00:00",
+        "at": "2026-12-19T12:18:38.395116+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1507,7 +1507,7 @@
         "contrattazione__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:25:57.436146+00:00",
+        "at": "2026-12-19T12:17:20.918171+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1645,7 +1645,7 @@
         "costo_lavoro__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:24:43.747451+00:00",
+        "at": "2026-12-19T12:15:45.533992+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1759,7 +1759,7 @@
         "distribuzione__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:25.663233+00:00",
+        "at": "2026-12-19T12:17:56.687821+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1895,7 +1895,7 @@
         "flessibili__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:06.151536+00:00",
+        "at": "2026-12-19T12:17:32.393697+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2037,7 +2037,7 @@
         "modalita_flessibile__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:42.398821+00:00",
+        "at": "2026-12-19T12:18:18.378534+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -2170,7 +2170,7 @@
         "occupazione__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:56.133304+00:00",
+        "at": "2026-12-19T12:18:35.573714+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2317,8 +2317,8 @@
         "passaggi__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:13.126299+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:17:42.349225+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -2486,7 +2486,7 @@
         "personale__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:25:01.723314+00:00",
+        "at": "2026-12-19T12:16:08.173590+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2607,8 +2607,8 @@
         "retribuzione_media__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:26:34.349329+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:18:08.402849+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -2764,7 +2764,7 @@
         "titoli_studio__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T09:25:32.556243+00:00",
+        "at": "2026-12-19T12:16:47.792133+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
