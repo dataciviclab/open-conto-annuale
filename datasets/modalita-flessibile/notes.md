@@ -18,8 +18,8 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Null in `modalita_flessibile_comparti`: `tot_agile_u` 50, `tot_cowork_d` 50, `tot_agile_d` 50, `tot_cowork_u` 50.
+- Null nel clean: `agile_d` 74296, `codi_tipo_istituzione` 6776, `codi_comparto` 22, `desc_comparto` 22, `cowork_u` 74296, `cowork_d` 74296, `codi_istituzione` 6776, `desc_istituzione` 6776, `agile_u` 74296.
+- Null in `modalita_flessibile_comparti`: `tot_agile_u` 50, `tot_agile_d` 50, `tot_cowork_d` 50, `tot_cowork_u` 50.
 
 ## Cautele
 

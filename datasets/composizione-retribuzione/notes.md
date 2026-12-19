@@ -19,8 +19,8 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Null in `retribuzioni_comparti`: `desc_macrocategoria` 14098, `codi_tipo_istituzione` 4189, `desc_voce_spesa` 3093, `codi_tipo_voce_spesa` 3093, `codi_macrocategoria` 14098.
+- Null nel clean: `desc_istituzione` 719235, `codi_tipo_istituzione` 719235, `desc_tipo_istituzione` 719235, `codi_istituzione` 719235, `codi_aggregato` 5265, `desc_contratto` 5265, `codi_comparto` 5265, `desc_comparto` 5265, `desc_macrocategoria` 9912059, `desc_aggregato` 5265, `desc_qualifica` 9912059, `codi_tipo_voce_spesa` 867460, `desc_voce_spesa` 867460, `codi_fiscale` 719235, `codi_macrocategoria` 9912059, `desc_categoria` 9912059, `flag_segno` 867460.
+- Null in `retribuzioni_comparti`: `desc_voce_spesa` 3093, `codi_tipo_voce_spesa` 3093, `desc_macrocategoria` 14098, `codi_tipo_istituzione` 4189, `codi_macrocategoria` 14098.
 - Null in `retribuzioni_entrate`: `desc_comparto` 286.
 
 ## Cautele
@@ -30,3 +30,4 @@
 - Numeri in formato italiano convertiti con `normalize_italian_number()`; le descrizioni anagrafiche arrivano dai seed e restano NULL se il codice non matcha il dizionario 2024.
 - Chiave con `occorrenza`; La fonte può ripetere la stessa combinazione dimensionale (granularità dichiarata >99,8% unica): `occorrenza` assegna un numero progressivo per dimensione (partizione sulle dimensioni, ordine per misure) e completa la chiave. I mart aggregano tutte le righe come prima.
 - `importo` è nell'unità della fonte (euro); gli anni storici possono avere descrizioni voce NULL per mancato match col dizionario 2024.
+- Componenti nullable della chiave: `retribuzioni_comparti`: `codi_macrocategoria` 14098, `codi_tipo_istituzione` 4189, `codi_tipo_voce_spesa` 3093; `retribuzioni_entrate`: `desc_comparto` 286. L'unicità resta verificata (DuckDB raggruppa i NULL), ma `not_null` copre solo le colonne sempre valorizzate: i consumer che assumono una PK tutta non-null devono gestire questi NULL.

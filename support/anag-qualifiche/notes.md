@@ -16,9 +16,10 @@
 
 ## Qualità
 
-- Null nel clean: `codi_qualifica` 2, `desc_qualifica` 2.
-- Null in `ca_anag_qualifiche_seed`: `codi_qualifica` 2, `desc_qualifica` 2.
+- Null nel clean: `desc_qualifica` 2, `codi_qualifica` 2.
+- Null in `ca_anag_qualifiche_seed`: `desc_qualifica` 2, `codi_qualifica` 2.
 
 ## Cautele
 
 - La qualifica è specifica del contratto: la chiave include `codi_contratto`, `codi_categoria`, `codi_qualifica`.
+- Componenti nullable della chiave: clean: `codi_qualifica` 2; `ca_anag_qualifiche_seed`: `codi_qualifica` 2. L'unicità resta verificata (DuckDB raggruppa i NULL), ma `not_null` copre solo le colonne sempre valorizzate: i consumer che assumono una PK tutta non-null devono gestire questi NULL.

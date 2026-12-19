@@ -19,7 +19,7 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
+- Null nel clean: `desc_istituzione` 82094, `codi_tipo_istituzione` 82094, `codi_istituzione` 82094, `codi_comparto` 2425, `desc_comparto` 2425.
 - Null in `distribuzione_italia`: `codi_comparto` 124, `desc_comparto` 124.
 
 ## Cautele
@@ -29,3 +29,4 @@
 - Numeri in formato italiano convertiti con `normalize_italian_number()`; le descrizioni anagrafiche arrivano dai seed e restano NULL se il codice non matcha il dizionario 2024.
 - La chiave include anche le misure perché la fonte contiene più righe con le stesse dimensioni e valori diversi; non ci sono righe duplicate identiche nello snapshot.
 - `mart_distribuzione_italia` aggrega per regione/anno/ente; `codi_regione` è nel mart.
+- Componenti nullable della chiave: `distribuzione_italia`: `codi_comparto` 124. L'unicità resta verificata (DuckDB raggruppa i NULL), ma `not_null` copre solo le colonne sempre valorizzate: i consumer che assumono una PK tutta non-null devono gestire questi NULL.

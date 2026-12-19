@@ -18,8 +18,7 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Nessun NULL in clean e mart nello snapshot.
+- Null nel clean: `desc_istituzione` 9320, `desc_aggregato` 223, `codi_fiscale` 9320, `categoria_arrivo` 14618, `codi_istituzione` 9320, `codi_aggregato` 223, `desc_contratto` 223, `codi_tipo_istituzione` 9320, `desc_tipo_istituzione` 9320, `categoria_partenza` 14468, `codi_comparto` 223, `desc_comparto` 223.
 
 ## Cautele
 
@@ -28,3 +27,4 @@
 - Numeri in formato italiano convertiti con `normalize_italian_number()`; le descrizioni anagrafiche arrivano dai seed e restano NULL se il codice non matcha il dizionario 2024.
 - Chiave con `occorrenza`; La fonte può ripetere la stessa combinazione dimensionale (granularità dichiarata >99,8% unica): `occorrenza` assegna un numero progressivo per dimensione (partizione sulle dimensioni, ordine per misure) e completa la chiave. I mart aggregano tutte le righe come prima.
 - Le qualifiche di partenza/arrivo sono codici della fonte; il join alle descrizioni qualifica non è applicato nel clean.
+- Componenti nullable della chiave: clean: `categoria_partenza` 14468, `categoria_arrivo` 14618. L'unicità resta verificata (DuckDB raggruppa i NULL), ma `not_null` copre solo le colonne sempre valorizzate: i consumer che assumono una PK tutta non-null devono gestire questi NULL.

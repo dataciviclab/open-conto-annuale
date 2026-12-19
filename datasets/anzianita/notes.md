@@ -18,8 +18,7 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Nessun NULL in clean e mart nello snapshot.
+- Null nel clean: `desc_macrocategoria` 2241736, `desc_aggregato` 1359, `desc_qualifica` 2241736, `desc_istituzione` 1894609, `codi_tipo_istituzione` 1894609, `desc_tipo_istituzione` 1894609, `codi_istituzione` 1894609, `codi_aggregato` 1359, `desc_contratto` 1359, `codi_fiscale` 1894609, `codi_macrocategoria` 2241736, `desc_categoria` 2241736, `codi_comparto` 1359, `desc_comparto` 1359.
 
 ## Cautele
 

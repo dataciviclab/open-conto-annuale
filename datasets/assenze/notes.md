@@ -18,8 +18,8 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Null in `assenze_comparti`: `desc_macrocategoria` 4940, `codi_macrocategoria` 4940, `descrizione_causale` 3159, `codi_tipo_istituzione` 1519, `tipo_causale` 3159.
+- Null nel clean: `desc_istituzione` 291267, `descrizione_causale` 898770, `codi_comparto` 2099, `desc_comparto` 2099, `codi_tipo_istituzione` 291267, `desc_tipo_istituzione` 291267, `tipo_causale` 898770, `desc_aggregato` 2099, `desc_qualifica` 3362686, `desc_macrocategoria` 3362686, `codi_istituzione` 291267, `codi_aggregato` 2099, `desc_contratto` 2099, `codice_tipo_causale` 898770, `codi_fiscale` 291267, `codi_macrocategoria` 3362686, `desc_categoria` 3362686.
+- Null in `assenze_comparti`: `desc_macrocategoria` 4940, `descrizione_causale` 3159, `codi_macrocategoria` 4940, `codi_tipo_istituzione` 1519, `tipo_causale` 3159.
 
 ## Cautele
 
@@ -27,3 +27,4 @@
 - Anno dinamico `{year}` e date/formati eterogenei 2014-2016 (schema pre-2017) gestiti da `scripts/extract_dati.py`; il 2013 è già schema moderno.
 - Numeri in formato italiano convertiti con `normalize_italian_number()`; le descrizioni anagrafiche arrivano dai seed e restano NULL se il codice non matcha il dizionario 2024.
 - Chiave con `occorrenza`; La fonte può ripetere la stessa combinazione dimensionale (granularità dichiarata >99,8% unica): `occorrenza` assegna un numero progressivo per dimensione (partizione sulle dimensioni, ordine per misure) e completa la chiave. I mart aggregano tutte le righe come prima.
+- Componenti nullable della chiave: `assenze_comparti`: `codi_macrocategoria` 4940, `codi_tipo_istituzione` 1519. L'unicità resta verificata (DuckDB raggruppa i NULL), ma `not_null` copre solo le colonne sempre valorizzate: i consumer che assumono una PK tutta non-null devono gestire questi NULL.

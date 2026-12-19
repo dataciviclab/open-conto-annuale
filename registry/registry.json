@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-conto-annuale",
   "source_repo": "dataciviclab/open-conto-annuale",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "gcs": {
     "clean": "year",
     "prefix": "conto-annuale/"
@@ -11,7 +11,7 @@
     {
       "slug": "anzianita",
       "name": "Anzianita",
-      "description": "Distribuzione per fascia di anzianità di servizio del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche.",
+      "description": "Distribuzione per fascia di anzianità di servizio del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -173,7 +173,7 @@
     {
       "slug": "assenze",
       "name": "Assenze",
-      "description": "Giornate di assenza per causale del personale delle PA italiane (2020-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale.",
+      "description": "Giornate di assenza per causale del personale delle PA italiane (2011-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -941,7 +941,7 @@
     {
       "slug": "comandati",
       "name": "Comandati",
-      "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2020-2024), arricchito con anagrafica enti e comparti.",
+      "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2011-2024), arricchito con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1062,7 +1062,7 @@
     {
       "slug": "composizione_retribuzione",
       "name": "Composizione Retribuzione",
-      "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa.",
+      "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1393,7 +1393,7 @@
     {
       "slug": "contrattazione",
       "name": "Contrattazione",
-      "description": "Spese di contrattazione integrativa delle PA italiane (2020-2024), arricchite con anagrafica enti e comparti.",
+      "description": "Spese di contrattazione integrativa delle PA italiane (2011-2024), arricchite con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1515,7 +1515,7 @@
     {
       "slug": "costo_lavoro",
       "name": "Costo Lavoro",
-      "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2020-2024), arricchito con anagrafica enti, comparti e voci di spesa.",
+      "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2011-2024), arricchito con anagrafica enti, comparti e voci di spesa.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1653,7 +1653,7 @@
     {
       "slug": "distribuzione",
       "name": "Distribuzione",
-      "description": "Distribuzione geografica per regione del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti.",
+      "description": "Distribuzione geografica per regione del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1767,7 +1767,7 @@
     {
       "slug": "flessibili",
       "name": "Flessibili",
-      "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2020-2024), arricchiti con anagrafica enti e comparti.",
+      "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2011-2024), arricchiti con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -1903,7 +1903,7 @@
     {
       "slug": "modalita_flessibile",
       "name": "Modalita Flessibile",
-      "description": "Modalità di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2021-2024), arricchite con anagrafica enti e comparti.",
+      "description": "Modalità di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2011-2024), arricchite con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -2045,7 +2045,7 @@
     {
       "slug": "occupazione",
       "name": "Occupazione",
-      "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2020-2024), arricchita con anagrafica enti e comparti.",
+      "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2011-2024), arricchita con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -2178,7 +2178,7 @@
     {
       "slug": "passaggi",
       "name": "Passaggi",
-      "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti e comparti.",
+      "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -2325,7 +2325,7 @@
     {
       "slug": "personale",
       "name": "Personale",
-      "description": "Distribuzione per fascia di età del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche.",
+      "description": "Distribuzione per fascia di età del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -2494,7 +2494,7 @@
     {
       "slug": "retribuzione_media",
       "name": "Retribuzione Media",
-      "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti.",
+      "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",
@@ -2615,7 +2615,7 @@
     {
       "slug": "titoli_studio",
       "name": "Titoli Studio",
-      "description": "Titoli di studio del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti e qualifiche.",
+      "description": "Titoli di studio del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti e qualifiche.",
       "source_id": "conto_annuale",
       "tags": [
         "pa",

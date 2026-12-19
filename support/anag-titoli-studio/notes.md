@@ -20,4 +20,3 @@
 - Nessun NULL in clean e mart nello snapshot.
 
 ## Cautele
-

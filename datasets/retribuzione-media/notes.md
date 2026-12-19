@@ -18,8 +18,7 @@
 
 ## Qualità
 
-- Null nel clean: nessuno.
-- Nessun NULL in clean e mart nello snapshot.
+- Null nel clean: `desc_istituzione` 23166, `codi_tipo_istituzione` 23166, `codi_istituzione` 23166, `codi_comparto` 112, `desc_comparto` 112.
 
 ## Cautele
 
