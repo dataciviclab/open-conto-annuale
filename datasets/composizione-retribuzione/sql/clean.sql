@@ -7,7 +7,8 @@ with raw_data as (
         normalize_string(voce_spesa) as cod_voce_spesa,
         normalize_italian_number(importo) as importo
     from raw_input
-)
+),
+final as (
 select
     {year} as anno,
     rd.cod_ente as istituzione,
@@ -40,4 +41,11 @@ left join read_parquet('{support.qualifiche.mart}') q
     on rd.cod_contratto = q.codi_contratto
     and rd.cod_categoria = q.codi_categoria
     and rd.cod_qualifica = q.codi_qualifica
-left join read_parquet('{support.voci_spesa.mart}') v on rd.cod_voce_spesa = v.voce_spesa;
+left join read_parquet('{support.voci_spesa.mart}') v on rd.cod_voce_spesa = v.voce_spesa
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria, qualifica, voce_spesa
+        order by importo
+    ) as occorrenza
+from final;

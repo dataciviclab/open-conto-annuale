@@ -35,6 +35,11 @@ clean:
     - voce_spesa
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_tipo_voce_spesa
+      - codi_voce_spesa
+    primary_key: [anno, codi_tipo_voce_spesa, codi_voce_spesa]
 
 mart:
   tables:
@@ -44,7 +49,12 @@ mart:
   validate:
     table_rules:
       ca_anag_voci_spesa_seed:
-        required_columns: [anno, codi_tipo_voce_spesa, codi_voce_spesa, desc_voce_spesa, voce_spesa]
+        required_columns: [anno, codi_tipo_voce_spesa, codi_voce_spesa, desc_voce_spesa, flag_segno, voce_spesa]
+        primary_key: [anno, codi_tipo_voce_spesa, codi_voce_spesa]
+        not_null:
+          - anno
+          - codi_tipo_voce_spesa
+          - codi_voce_spesa
         min_rows: 5
 
 validation:

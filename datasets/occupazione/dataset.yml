@@ -42,14 +42,19 @@ clean:
     - pti_d
     - pts_u
     - pts_d
+    - codi_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
     - codi_comparto
     - desc_comparto
+    - occorrenza
   validate:
     min_rows: 1000
     not_null:
       - anno
       - istituzione
       - contratto
+    primary_key: [anno, istituzione, contratto, categoria, qualifica, occorrenza]
 
 mart:
   tables:
@@ -70,14 +75,22 @@ mart:
       occupazione_comparti:
         required_columns: [anno, codi_comparto, desc_comparto, tot_dipendenti, tot_uomini, tot_donne, enti]
         primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_sintesi:
         required_columns: [anno, codi_comparto, desc_comparto, tot_dipendenti, tot_uomini, tot_donne, pct_donne, tot_part_time, pct_part_time, enti]
         primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
         required_columns: [codi_comparto, desc_comparto, first_year, last_year, dipendenti_first, dipendenti_last, delta_dipendenti, variazione_pct, cagr_pct]
         primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 
 validation:

@@ -34,8 +34,13 @@ clean:
     - desc_provincia
     - codi_regione
     - desc_regione
+    - codice_regione_istat
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_catastale
+    primary_key: [anno, codi_catastale]
 
 mart:
   tables:
@@ -45,7 +50,11 @@ mart:
   validate:
     table_rules:
       ca_anag_territorio_seed:
-        required_columns: [anno, codi_catastale, codi_provincia, codi_regione]
+        required_columns: [anno, codi_catastale, desc_codice_catastale, codi_provincia, desc_provincia, codi_regione, desc_regione, codice_regione_istat]
+        primary_key: [anno, codi_catastale]
+        not_null:
+          - anno
+          - codi_catastale
         min_rows: 5
 
 validation:

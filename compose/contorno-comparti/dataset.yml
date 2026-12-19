@@ -81,31 +81,18 @@ mart:
   validate:
     table_rules:
       mart_contorno_comparti:
-        required_columns:
-          - anno
-          - codi_comparto
-          - desc_comparto
-          - tot_dipendenti
-          - pct_donne
-          - tot_spesa_milioni
-          - spesa_per_dipendente_k
-          - pct_part_time
-          - assenze_per_dipendente
-          - avg_stipendio
+        required_columns: [anno, codi_comparto, desc_comparto, tot_dipendenti, pct_donne, enti_personale, tot_spesa_milioni, spesa_per_dipendente_k, pct_part_time, tot_part_time, tot_assenze, assenze_per_dipendente, pct_assenze_donne, avg_stipendio, avg_tredicesima, avg_straordinario, avg_indennita, avg_accessorie, tot_comandati, contrattazione_importo, tot_flessibili, tot_passaggi, tot_modalita, dist_uomini, dist_donne]
         primary_key: [anno, codi_comparto]
-        min_rows: 50
         not_null:
           - anno
           - codi_comparto
           - tot_dipendenti
+        min_rows: 50
       mart_contorno_italia:
-        required_columns:
-          - anno
-          - tot_dipendenti
-          - tot_spesa_milioni
-          - spesa_per_dipendente_k
-          - pct_donne
+        required_columns: [anno, tot_dipendenti, tot_uomini, tot_donne, pct_donne, tot_spesa_milioni, spesa_per_dipendente_k, pct_part_time, tot_assenze, assenze_per_dipendente]
         primary_key: [anno]
+        not_null:
+          - anno
         min_rows: 10
 
 validation:

@@ -1,4 +1,4 @@
-select
+select distinct
     anno as anno,
     trim(codi_catastale) as codi_catastale,
     trim(desc_codice_catastale) as desc_codice_catastale,

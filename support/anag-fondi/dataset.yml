@@ -31,8 +31,18 @@ clean:
     - desc_fondo
     - codi_natura
     - desc_natura
+    - codi_tipo_voce_spesa
+    - tipo_voce_spesa
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_contratto
+      - codi_macrocategoria
+      - codi_fondo
+      - codi_natura
+      - codi_tipo_voce_spesa
+    primary_key: [anno, codi_contratto, codi_macrocategoria, codi_fondo, codi_natura, codi_tipo_voce_spesa]
 mart:
   tables:
     - name: "ca_anag_fondi_seed"
@@ -41,7 +51,15 @@ mart:
   validate:
     table_rules:
       ca_anag_fondi_seed:
-        required_columns: [anno, codi_contratto, codi_fondo, codi_natura]
+        required_columns: [anno, codi_contratto, codi_macrocategoria, codi_fondo, desc_fondo, codi_natura, desc_natura, codi_tipo_voce_spesa, tipo_voce_spesa]
+        primary_key: [anno, codi_contratto, codi_macrocategoria, codi_fondo, codi_natura, codi_tipo_voce_spesa]
+        not_null:
+          - anno
+          - codi_contratto
+          - codi_macrocategoria
+          - codi_fondo
+          - codi_natura
+          - codi_tipo_voce_spesa
         min_rows: 5
 validation:
   fail_on_error: true

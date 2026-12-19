@@ -36,6 +36,10 @@ clean:
     - istituzione
   validate:
     min_rows: 1000
+    not_null:
+      - anno
+      - codi_istituzione
+    primary_key: [anno, codi_istituzione]
 
 mart:
   tables:
@@ -45,7 +49,11 @@ mart:
   validate:
     table_rules:
       ca_anag_enti_seed:
-        required_columns: [anno, codi_tipo_istituzione, codi_istituzione, desc_istituzione, istituzione]
+        required_columns: [anno, codi_tipo_istituzione, desc_tipo_istituzione, codi_istituzione, desc_istituzione, codi_fiscale, istituzione]
+        primary_key: [anno, codi_istituzione]
+        not_null:
+          - anno
+          - codi_istituzione
         min_rows: 1000
 
 validation:

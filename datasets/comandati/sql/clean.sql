@@ -10,7 +10,8 @@ with raw_data as (
         normalize_italian_number(fuori_ruolo_uomini) as fuori_ruolo_u,
         normalize_italian_number(fuori_ruolo_donne) as fuori_ruolo_d
     from raw_input
-)
+),
+final as (
 select {year} as anno,
     rd.cod_ente as istituzione, rd.cod_contratto as contratto,
     rd.cod_categoria as categoria, rd.cod_qualifica as qualifica,
@@ -19,4 +20,11 @@ select {year} as anno,
     c.codi_comparto, c.desc_comparto
 from raw_data rd
 left join read_parquet('{support.enti.mart}') e on rd.cod_ente = e.istituzione
-left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto;
+left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria, qualifica
+        order by comand_dist_u, comand_dist_d, fuori_ruolo_u, fuori_ruolo_d
+    ) as occorrenza
+from final;

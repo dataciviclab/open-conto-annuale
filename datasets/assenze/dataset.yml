@@ -46,23 +46,40 @@ clean:
     delim: ;
     encoding: utf-8
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - categoria
-  - qualifica
-  - causale_assenza
-  - assenze_uomini
-  - assenze_donne
-  - codi_comparto
-  - desc_comparto
-  validate:
-    min_rows: 1000
-    not_null:
     - anno
     - istituzione
     - contratto
+    - categoria
+    - qualifica
     - causale_assenza
+    - assenze_uomini
+    - assenze_donne
+    - codi_tipo_istituzione
+    - desc_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_fiscale
+    - codi_comparto
+    - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
+    - desc_contratto
+    - codi_macrocategoria
+    - desc_macrocategoria
+    - desc_categoria
+    - desc_qualifica
+    - codice_tipo_causale
+    - tipo_causale
+    - descrizione_causale
+    - occorrenza
+  validate:
+    min_rows: 1000
+    not_null:
+      - anno
+      - istituzione
+      - contratto
+      - causale_assenza
+    primary_key: [anno, istituzione, contratto, categoria, qualifica, causale_assenza, occorrenza]
 mart:
   tables:
   - name: assenze_comparti
@@ -94,51 +111,25 @@ mart:
   validate:
     table_rules:
       assenze_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - codi_macrocategoria
-        - desc_macrocategoria
-        - codi_tipo_istituzione
-        - causale_assenza
-        - tipo_causale
-        - descrizione_causale
-        - enti_con_assenze
-        - tot_assenze_uomini
-        - tot_assenze_donne
-        - tot_assenze
-        primary_key:
-        - anno
-        - codi_comparto
-        - codi_macrocategoria
-        - codi_tipo_istituzione
-        - causale_assenza
+        required_columns: [anno, codi_comparto, desc_comparto, codi_macrocategoria, desc_macrocategoria, codi_tipo_istituzione, causale_assenza, tipo_causale, descrizione_causale, enti_con_assenze, tot_assenze_uomini, tot_assenze_donne, tot_assenze]
+        primary_key: [anno, codi_comparto, codi_macrocategoria, codi_tipo_istituzione, causale_assenza]
+        not_null:
+          - anno
+          - codi_comparto
+          - causale_assenza
         min_rows: 10
       mart_sintesi:
-        required_columns:
-        - tot_assenze_uomini
-        - tot_assenze_donne
-        - tot_assenze
-        - pct_assenze_donne
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_assenze_uomini, tot_assenze_donne, tot_assenze, pct_assenze_donne, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - tot_assenze_first
-        - tot_assenze_last
-        - delta_tot_assenze
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, tot_assenze_first, tot_assenze_last, delta_tot_assenze, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true

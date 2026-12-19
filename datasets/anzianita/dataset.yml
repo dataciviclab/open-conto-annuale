@@ -46,23 +46,37 @@ clean:
     delim: ;
     encoding: utf-8
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - categoria
-  - qualifica
-  - fascia
-  - uomini
-  - donne
-  - codi_comparto
-  - desc_comparto
-  validate:
-    min_rows: 1000
-    not_null:
     - anno
     - istituzione
     - contratto
+    - categoria
     - qualifica
+    - fascia
+    - uomini
+    - donne
+    - codi_tipo_istituzione
+    - desc_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_fiscale
+    - codi_comparto
+    - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
+    - desc_contratto
+    - codi_macrocategoria
+    - desc_macrocategoria
+    - desc_categoria
+    - desc_qualifica
+    - occorrenza
+  validate:
+    min_rows: 1000
+    not_null:
+      - anno
+      - istituzione
+      - contratto
+      - qualifica
+    primary_key: [anno, istituzione, contratto, categoria, qualifica, fascia, occorrenza]
 mart:
   tables:
   - name: anzianita_comparti
@@ -94,43 +108,25 @@ mart:
   validate:
     table_rules:
       anzianita_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - fascia
-        - tot_uomini
-        - tot_donne
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
-        - fascia
+        required_columns: [anno, codi_comparto, desc_comparto, fascia, tot_uomini, tot_donne, enti]
+        primary_key: [anno, codi_comparto, fascia]
+        not_null:
+          - anno
+          - codi_comparto
+          - fascia
         min_rows: 10
       mart_sintesi:
-        required_columns:
-        - tot_uomini
-        - tot_donne
-        - tot_dipendenti
-        - pct_donne
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_uomini, tot_donne, tot_dipendenti, pct_donne, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - tot_dipendenti_first
-        - tot_dipendenti_last
-        - delta_tot_dipendenti
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, tot_dipendenti_first, tot_dipendenti_last, delta_tot_dipendenti, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true

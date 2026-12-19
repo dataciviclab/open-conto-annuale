@@ -8,7 +8,8 @@ with raw_data as (
         normalize_italian_number(uomini) as uomini,
         normalize_italian_number(donne) as donne
     from raw_input
-)
+),
+final as (
 select
     {year} as anno,
     rd.cod_ente as istituzione,
@@ -25,4 +26,11 @@ from raw_data rd
 left join read_parquet('{support.enti.mart}') e on rd.cod_ente = e.istituzione
 left join read_parquet('{support.comparti.mart}') c on rd.cod_contratto = c.codi_contratto
 left join read_parquet('{support.qualifiche.mart}') q
-    on rd.cod_contratto = q.codi_contratto and rd.cod_categoria = q.codi_categoria and rd.cod_qualifica = q.codi_qualifica;
+    on rd.cod_contratto = q.codi_contratto and rd.cod_categoria = q.codi_categoria and rd.cod_qualifica = q.codi_qualifica
+)
+select *,
+    row_number() over (
+        partition by anno, istituzione, contratto, categoria, qualifica, fascia
+        order by uomini, donne
+    ) as occorrenza
+from final;

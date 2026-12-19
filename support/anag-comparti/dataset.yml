@@ -30,10 +30,16 @@ clean:
     - anno
     - codi_comparto
     - desc_comparto
+    - codi_aggregato
+    - desc_aggregato
     - codi_contratto
     - desc_contratto
   validate:
     min_rows: 5
+    not_null:
+      - anno
+      - codi_contratto
+    primary_key: [anno, codi_contratto]
 
 mart:
   tables:
@@ -43,7 +49,11 @@ mart:
   validate:
     table_rules:
       ca_anag_comparti_seed:
-        required_columns: [anno, codi_comparto, desc_comparto, codi_contratto]
+        required_columns: [anno, codi_comparto, desc_comparto, codi_aggregato, desc_aggregato, codi_contratto, desc_contratto]
+        primary_key: [anno, codi_contratto]
+        not_null:
+          - anno
+          - codi_contratto
         min_rows: 5
 
 validation:

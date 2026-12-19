@@ -48,27 +48,32 @@ clean:
     encoding: utf-8
     all_varchar: true
   required_columns:
-  - anno
-  - istituzione
-  - contratto
-  - macrocategoria
-  - categoria
-  - tl_u
-  - tl_d
-  - agile_u
-  - agile_d
-  - cowork_u
-  - cowork_d
-  - turn_u
-  - turn_d
-  - codi_comparto
-  - desc_comparto
-  validate:
-    min_rows: 100
-    not_null:
     - anno
     - istituzione
     - contratto
+    - macrocategoria
+    - categoria
+    - tl_u
+    - tl_d
+    - agile_u
+    - agile_d
+    - cowork_u
+    - cowork_d
+    - turn_u
+    - turn_d
+    - codi_tipo_istituzione
+    - codi_istituzione
+    - desc_istituzione
+    - codi_comparto
+    - desc_comparto
+    - occorrenza
+  validate:
+    min_rows: 100
+    not_null:
+      - anno
+      - istituzione
+      - contratto
+    primary_key: [anno, istituzione, contratto, macrocategoria, categoria, occorrenza]
 mart:
   tables:
   - name: modalita_flessibile_comparti
@@ -100,49 +105,24 @@ mart:
   validate:
     table_rules:
       modalita_flessibile_comparti:
-        required_columns:
-        - anno
-        - codi_comparto
-        - desc_comparto
-        - tot_tl_u
-        - tot_tl_d
-        - tot_agile_u
-        - tot_agile_d
-        - tot_cowork_u
-        - tot_cowork_d
-        - tot_turn_u
-        - tot_turn_d
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_tl_u, tot_tl_d, tot_agile_u, tot_agile_d, tot_cowork_u, tot_cowork_d, tot_turn_u, tot_turn_d, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_sintesi:
-        required_columns:
-        - tot_telelavoro
-        - tot_agile
-        - tot_coworking
-        - tot_turnazione
-        - tot_modalita
-        - pct_donne
-        - enti
-        primary_key:
-        - anno
-        - codi_comparto
+        required_columns: [anno, codi_comparto, desc_comparto, tot_telelavoro, tot_agile, tot_coworking, tot_turnazione, tot_modalita, pct_donne, enti]
+        primary_key: [anno, codi_comparto]
+        not_null:
+          - anno
+          - codi_comparto
         min_rows: 5
       mart_trend:
-        required_columns:
-        - codi_comparto
-        - desc_comparto
-        - first_year
-        - last_year
-        - tot_modalita_first
-        - tot_modalita_last
-        - delta_tot_modalita
-        - variazione_pct
-        - cagr_pct
-        primary_key:
-        - codi_comparto
+        required_columns: [codi_comparto, desc_comparto, first_year, last_year, tot_modalita_first, tot_modalita_last, delta_tot_modalita, variazione_pct, cagr_pct]
+        primary_key: [codi_comparto]
+        not_null:
+          - codi_comparto
         min_rows: 5
 validation:
   fail_on_error: true
