@@ -94,13 +94,33 @@ I mart sono aggregati per comparto (codi_comparto + desc_comparto).
 | Comando | Cosa fa |
 |---|---|
 | `make extract-dati` | Scarica `{year}Tutto.zip` (1×) ed estrae i CSV dati in `_local/seed/dati/` |
-| `make seeds` | Processa le 6 anagrafiche |
-| `make run/{dataset}` | extract-dati + pipeline dataset |
-| `make run-all` | seeds + tutti i dataset |
-| `make check` | Preflight su tutti i dataset.yml |
-| `make verify` | Verifica output (soglie minime) |
+| `make seeds` | Batch delle anagrafiche (`support/`) |
+| `make run/{dataset}` | extract-dati + pipeline del singolo dataset |
+| `make run-all` (`make run`) | extract-dati + seeds + batch dei 14 dataset base |
+| `make run-raw\|run-clean\|run-mart` | batch dei dataset base su un solo layer (input del layer in locale) |
+| `make compose` | Compose contorno-comparti (dopo `run-all`) |
+| `make check` | Preflight aggregato (`preflight --batch`) su support + dataset |
+| `make verify` | Verifica output (soglie minime; 2024 e 2023) |
 | `make registry` | Rigenera registry/registry.json |
 | `make clean` | Rimuove output |
+
+### Selezione anni (`YEARS`)
+
+`YEARS` vale sia per l'estrazione sia per il run toolkit:
+
+```bash
+make run-all                     # tutti gli anni (2011-2024)
+make run-all YEARS=latest        # estrazione e run solo 2024 (1 ZIP invece di 14)
+make run-all YEARS=2024,2023     # lista esplicita (comma-separated)
+make run/assenze YEARS=latest    # singolo dataset, ultimo anno
+```
+
+`latest` estrae l'ultimo anno di `ALL_YEARS` (2024) e passa `--years latest` al
+toolkit; la lista esplicita viene convertita per `extract_dati.py` (spazi) e per
+`--years` (virgole). `make check`, `make compose` e `make verify` non usano
+`YEARS`: validano/leggono tutto il perimetro. In CI il run resta completo:
+`compose` (mart su 2011-2024) e `verify` (2024 e 2023) richiedono la storia
+intera, che su runner effimero non viene ripristinata.
 
 ## Fonte dati
 
