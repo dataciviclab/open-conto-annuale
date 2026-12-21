@@ -1,108 +1,144 @@
 PYTHON ?= python3
 TOOLKIT = toolkit
 
-# --- Support seeds (anagrafiche) ---
+# Selezione anni: vuoto = tutti gli anni configurati (2011-2024);
+# "latest" = ultimo anno configurato (2024); oppure lista esplicita
+# comma-separated (es. 2024,2023). Controlla sia extract-dati sia i run
+# toolkit; in CI può arrivare da DCL_PIPELINE_YEARS.
+YEARS ?= $(DCL_PIPELINE_YEARS)
 
-SUPPORT_SEEDS = \
-	support/anag-enti \
-	support/anag-comparti \
-	support/anag-qualifiche \
-	support/anag-voci-spesa \
-	support/anag-causali \
-	support/anag-territorio \
-	support/anag-titoli-studio \
-	support/anag-voci-fua \
-	support/anag-fondi
+# Anni coperti dagli ZIP annuali {year}Tutto.zip dei dataset base. Aggiornare
+# qui quando esce un nuovo anno (i support restano all'anno corrente).
+ALL_YEARS := 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
 
-DATASETS = \
-	datasets/assenze \
-	datasets/composizione-retribuzione \
-	datasets/costo-lavoro \
-	datasets/personale \
-	datasets/anzianita \
-	datasets/titoli-studio \
-	datasets/comandati \
-	datasets/contrattazione \
-	datasets/flessibili \
-	datasets/passaggi \
-	datasets/distribuzione \
-	datasets/retribuzione-media \
-	datasets/modalita-flessibile \
-	datasets/occupazione
+comma := ,
+empty :=
+space := $(empty) $(empty)
+YEARS_CLEAN := $(strip $(YEARS))
+YEARS_CLI := $(subst $(space),$(comma),$(YEARS_CLEAN))
 
-# --- Download + estrazione dati (unico script, 1 download per anno) ---
-# Default: tutti gli anni dichiarati dai dataset (ADR-001 §8, anni da config).
+ifeq ($(YEARS_CLEAN),latest)
+  EXTRACT_YEARS := $(lastword $(ALL_YEARS))
+  YEAR_FLAG := --years latest
+else ifneq ($(YEARS_CLEAN),)
+  EXTRACT_YEARS := $(subst $(comma),$(space),$(YEARS_CLI))
+  YEAR_FLAG := --years "$(YEARS_CLI)"
+else
+  EXTRACT_YEARS := $(ALL_YEARS)
+  YEAR_FLAG :=
+endif
 
-YEARS ?= 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+# --- Layer del repo ---------------------------------------------------------
+#   support/   anagrafiche (seed): girano prima dei dataset
+#   datasets/  14 dataset base (leggono i CSV da _local/seed/dati/{year}/)
+#   compose/   dataset derivato (legge i mart dei dataset base)
+SUPPORT := $(shell find support -name dataset.yml 2>/dev/null | sort)
+DATASETS := $(shell find datasets -name dataset.yml 2>/dev/null | sort)
 
-.PHONY: extract-dati
+SUPPORT_BATCH := .tmp/support.txt
+DATASET_BATCH := .tmp/datasets.txt
+CHECK_BATCH := .tmp/check.txt
+
+.PHONY: extract-dati seeds run run-all run-raw run-clean run-mart compose \
+        check registry clean clean-runs verify help FORCE
+
+$(SUPPORT_BATCH): FORCE
+	@mkdir -p .tmp
+	@printf '%s\n' $(SUPPORT) > $@
+
+$(DATASET_BATCH): FORCE
+	@mkdir -p .tmp
+	@printf '%s\n' $(DATASETS) > $@
+
+$(CHECK_BATCH): FORCE
+	@mkdir -p .tmp
+	@printf '%s\n' $(SUPPORT) $(DATASETS) > $@
+
+# --- Download + estrazione dati (unico script, 1 ZIP per anno) --------------
+
 extract-dati:
-	python3 scripts/extract_dati.py $(YEARS)
+	$(PYTHON) scripts/extract_dati.py $(EXTRACT_YEARS)
 
-# --- Seeds ---
+# --- Seeds (anagrafiche) ----------------------------------------------------
 
-.PHONY: seeds
-seeds:
-	@for d in $(SUPPORT_SEEDS); do \
-		echo "=== $$d ==="; \
-		$(TOOLKIT) run --config $$d/dataset.yml || exit 1; \
-	done
+seeds: $(SUPPORT_BATCH)
+	@if grep -q . $(SUPPORT_BATCH); then \
+		$(TOOLKIT) run --batch $(SUPPORT_BATCH) --step all; \
+	else \
+		echo "Nessun support dataset"; \
+	fi
 
-# --- Dataset ---
+# --- Dataset ----------------------------------------------------------------
 
-# Pattern stile dcl-bologna: make run/<slug>
-.PHONY: run/%
-run/%: extract-dati
-	$(TOOLKIT) run --config datasets/$*/dataset.yml
+run-all: extract-dati seeds $(DATASET_BATCH)
+	@$(TOOLKIT) run --batch $(DATASET_BATCH) --step all $(YEAR_FLAG)
 
-.PHONY: run-all
-run-all: extract-dati seeds
-	@for d in $(DATASETS); do \
-		echo "=== $$d ==="; \
-		$(TOOLKIT) run --config $$d/dataset.yml || exit 1; \
-	done
+run: run-all
 
-# --- Validazione config ---
+# Fasi del batch completa: richiedono gli input del layer in locale
+# (raw: seed estratti; clean: raw; mart: clean).
+run-raw: extract-dati $(DATASET_BATCH)
+	@$(TOOLKIT) run --batch $(DATASET_BATCH) --step raw $(YEAR_FLAG)
 
-.PHONY: check
-check:
-	@for f in $$(find . -path '*/support/*' -name dataset.yml | sort); do \
-		echo "→ $$f"; \
-		$(TOOLKIT) run preflight --config "$$f" > /dev/null 2>&1 || exit 1; \
-	done
-	@for d in $(DATASETS); do \
-		echo "→ $$d/dataset.yml"; \
-		$(TOOLKIT) run preflight --config "$$d/dataset.yml" > /dev/null 2>&1 || exit 1; \
-	done
-	@echo "✅ All configs valid"
+run-clean: $(DATASET_BATCH)
+	@$(TOOLKIT) run --batch $(DATASET_BATCH) --step clean $(YEAR_FLAG)
 
-# --- Registry ---
+run-mart: $(DATASET_BATCH)
+	@$(TOOLKIT) run --batch $(DATASET_BATCH) --step mart $(YEAR_FLAG)
 
-.PHONY: registry
+# Singolo dataset: make run/<slug> (compat: make run-<slug>)
+# I support sono garantiti da resolve_and_run_support (ADR-005).
+run/% run-%: extract-dati
+	@$(TOOLKIT) run --config datasets/$*/dataset.yml $(YEAR_FLAG)
+
+status/% status-%:
+	@$(TOOLKIT) inspect runs --config datasets/$*/dataset.yml
+
+# --- Validazione config -----------------------------------------------------
+
+# Preflight aggregato su support + dataset (tutti gli anni configurati).
+check: $(CHECK_BATCH)
+	@$(TOOLKIT) run preflight --batch $(CHECK_BATCH)
+
+# --- Registry ---------------------------------------------------------------
+
 registry:
-	toolkit registry build --prefix conto-annuale --write
+	$(TOOLKIT) registry build --prefix conto-annuale --write
 
-# --- Compose ---
+# --- Compose ----------------------------------------------------------------
 
-.PHONY: compose
+# Legge i mart dei 13 dataset base: gira dopo `make run-all`.
 compose:
 	$(TOOLKIT) run --config compose/contorno-comparti/dataset.yml
 
-# --- Pulizia ---
+# --- Pulizia -----------------------------------------------------------------
 
-.PHONY: clean clean-runs
 clean:
 	rm -rf out/data/ .tmp/
+
 clean-runs:
 	rm -rf out/data/_runs/
 
-# --- Verify ---
+# --- Verify -----------------------------------------------------------------
 
-.PHONY: verify
 verify:
 	$(PYTHON) scripts/verify_output.py --all --year 2024
 	$(PYTHON) scripts/verify_output.py --all --year 2023
 
-.PHONY: help
+FORCE:
+
 help:
-	@grep -E '^[a-zA-Z_-]+:' Makefile | sort
+	@echo "open-conto-annuale — Makefile (toolkit)"
+	@echo ""
+	@echo "  make extract-dati               scarica/estrae gli ZIP degli anni scelti"
+	@echo "  make seeds                      batch delle anagrafiche (support)"
+	@echo "  make run-all | run              seeds + batch dei 14 dataset base"
+	@echo "  make run-raw|run-clean|run-mart  batch dei dataset base su un solo layer"
+	@echo "  make run/<slug>                 pipeline di un dataset (es. run/assenze)"
+	@echo "  make compose                    compose contorno-comparti (dopo run-all)"
+	@echo "  make check                      preflight aggregato (support + dataset)"
+	@echo "  make verify                     smoke output (2024 e 2023)"
+	@echo "  make registry                   aggiorna registry/registry.json"
+	@echo "  make clean | clean-runs         pulizia output / run record"
+	@echo ""
+	@echo "Variabili: YEARS=latest|2024,2023 (default: tutti gli anni; vale per extract-dati e run)"
