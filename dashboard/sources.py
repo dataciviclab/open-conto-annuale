@@ -10,15 +10,20 @@ from __future__ import annotations
 from pathlib import Path
 
 import streamlit as st
-
 from lab_connectors.duckdb.queries import (
-    count_rows as _count_rows,
     load_mart_flat as _load_mart_flat,
+)
+from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
-    query_clean as _query_clean,
+)
+from lab_connectors.duckdb.queries import (
     years_from_registry,
 )
-from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct
+from lab_connectors.formatters import (  # noqa: F401  # re-export per pagine
+    fmt_eur,
+    fmt_num,
+    fmt_pct,
+)
 from lab_connectors.registry import load_registry
 
 # ── Costanti dominio ────────────────────────────────────────────────────────
@@ -60,13 +65,3 @@ def load_mart_flat(slug: str, table: str):
     return _load_mart_flat(slug, table, prefix=_PREFIX)
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def get_row_count(slug: str, year: int):
-    """Conta righe clean per un anno (cached 1h)."""
-    return _count_rows(slug, year, prefix=_PREFIX)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def run_sql(sql: str, years: tuple[int, ...] = tuple(YEARS)):
-    """Esegue SQL sul clean layer (cached 1h)."""
-    return _query_clean(SLUG, sql, list(years), prefix=_PREFIX)
